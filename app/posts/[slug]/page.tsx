@@ -75,7 +75,7 @@ export default async function PostPage({
           ))}
         </ul>
       </footer>
-      <Comments />
+      <Comments slug={slug} />
       <Link href="/" className="text-sm no-underline">&larr; back</Link>
     </>
   );

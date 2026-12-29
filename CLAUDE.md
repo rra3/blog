@@ -36,7 +36,7 @@ This is a personal blog built with Next.js 16 (App Router), React 19, Tailwind C
 - Footer with social links (GitHub, Instagram, Threads, Facebook, Bluesky, Mastodon) and copyright
 - Vercel Analytics (`@vercel/analytics`)
 
-**Comments:** Article pages include Giscus (`@giscus/react`) for comments, powered by GitHub Discussions on the repo. Configured in `app/components/comments.tsx` as a client component.
+**Comments:** Self-hosted, no reader account needed. Comments are stored in Neon Postgres (`DATABASE_URL`, table created by `node --env-file=.env.local scripts/setup-comments-db.mjs`). New comments are saved unapproved and an email (via Resend's REST API) is sent to `COMMENT_NOTIFY_EMAIL` with HMAC-signed Approve/Delete links (`COMMENT_SECRET`). The links open `app/moderate/page.tsx`, which shows a confirm button rather than acting on GET (mail scanners prefetch links). Approving calls `revalidatePath` on the statically generated post page. Spam defense is a honeypot field plus a minimum fill time. Code: `app/lib/comments.ts` (DB + signing), `app/actions/comments.ts` (server actions + email), `app/components/comments.tsx` / `comment-form.tsx`. Env vars: `DATABASE_URL`, `COMMENT_SECRET`, `RESEND_API_KEY`, `COMMENT_NOTIFY_EMAIL`, optional `COMMENT_FROM_EMAIL`, optional `SITE_URL`.
 
 **Styling:** Base font is 14px monospace (Lucida Console/Monaco). CSS is in `app/globals.css` using Tailwind v4's `@import "tailwindcss"` syntax with `@config` pointing to `tailwind.config.mjs`. Dark mode uses `prefers-color-scheme`. The `@tailwindcss/typography` plugin handles rendered markdown styling.
 
