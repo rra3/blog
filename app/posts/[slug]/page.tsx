@@ -49,14 +49,6 @@ export default async function PostPage({
     <>
       <Link href="/" className="text-sm no-underline">&larr; back</Link>
       <h2>{meta.title}</h2>
-      <p className="text-sm text-zinc-500">{formattedDate}</p>
-      <ul className="flex list-none gap-2 p-0">
-        {meta.tags.map((tag) => (
-          <li key={tag} className="rounded bg-zinc-100 px-2 py-1 text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
-            {tag}
-          </li>
-        ))}
-      </ul>
       {meta.image && meta.image_layout === "side" ? (
         <div className="flex flex-col gap-8 md:flex-row">
           <article className="min-w-0 flex-1">{content}</article>
@@ -73,6 +65,16 @@ export default async function PostPage({
         </>
       )}
       {meta.spotify && <SpotifyEmbed url={meta.spotify} />}
+      <footer className="mt-8 clear-both">
+        <p className="text-sm text-zinc-500">{formattedDate}</p>
+        <ul className="flex list-none flex-wrap gap-2 p-0">
+          {meta.tags.map((tag) => (
+            <li key={tag} className="rounded bg-zinc-100 px-2 py-1 text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
+              {tag}
+            </li>
+          ))}
+        </ul>
+      </footer>
       <Comments />
       <Link href="/" className="text-sm no-underline">&larr; back</Link>
     </>
