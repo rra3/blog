@@ -2,6 +2,7 @@ import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { compileMDX } from "next-mdx-remote/rsc";
 import breaks from "remark-breaks";
+import rehypePoemLines from "@/app/lib/rehype-poem-lines";
 import matter from "gray-matter";
 import PostImage from "@/app/components/post-image";
 import SpotifyEmbed from "@/app/components/spotify-embed";
@@ -40,6 +41,7 @@ export async function renderMarkDown(filename: string) {
             parseFrontmatter: true,
             mdxOptions: {
                 remarkPlugins: fm.breaks ? [breaks] : [],
+                rehypePlugins: fm.breaks ? [rehypePoemLines] : [],
             },
         },
     });

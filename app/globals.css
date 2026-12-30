@@ -22,3 +22,11 @@ body {
   color: var(--foreground);
   font-family: "Lucida Console", Monaco, monospace;
 }
+
+/* Poems (posts with `breaks: true`): each line is its own block with a hanging indent,
+   so a line too long for the screen wraps with its overflow indented beneath it. */
+.poem-line {
+  display: block;
+  padding-left: 2em;
+  text-indent: -2em;
+}
