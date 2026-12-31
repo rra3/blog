@@ -21,9 +21,17 @@ interface Frontmatter {
   breaks: boolean;
 }
 
+// Local date as YYYY-MM-DD. toISOString() is UTC, so in US time zones it is already tomorrow in the evening.
+function today(): string {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${now.getFullYear()}-${month}-${day}`;
+}
+
 const defaultFrontmatter: Frontmatter = {
   title: "",
-  date: new Date().toISOString().split("T")[0],
+  date: today(),
   tags: [],
   image: "",
   image_layout: "",
